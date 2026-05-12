@@ -1,0 +1,363 @@
+\documentclass[12pt,a4paper]{article}
+
+% -------------------------------------------------
+% Packages
+% -------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tocloft}
+
+% -------------------------------------------------
+% Formatting
+% -------------------------------------------------
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {\thesection.}{0.5em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection.}{0.5em}{}
+
+% -------------------------------------------------
+% Table of Contents (professional styling)
+% -------------------------------------------------
+\renewcommand{\contentsname}{Table of Contents}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{12pt}
+\renewcommand{\cfttoctitlefont}{\normalfont\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\par\noindent\rule{\textwidth}{0.4pt}\par}
+\setlength{\cftbeforesecskip}{4pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black
+}
+
+% -------------------------------------------------
+% Document
+% -------------------------------------------------
+\begin{document}
+
+% -------------------------------------------------
+% Title Page
+% -------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+
+    {\Large \textbf{Statistical Analysis Report}}\\[0.4cm]
+    {\LARGE \textbf{Gender-Based Student Performance Analysis}}\\[0.4cm]
+    {\large Using Descriptive Statistics and Box-and-Whisker Plots}\\[1.5cm]
+
+    \vfill
+
+
+    \begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{>{\bfseries}l l}
+        Course: & Probability \& Statistics \\
+        Instructor: & Dr.Ahmed Taha \\
+        University: & Galala University \\
+        Project Topic: & Confidence Intervals for Two Populations \\
+        Date: &\today \\
+    \end{tabular}
+    \end{table}
+    \vfill
+    
+    \textbf{Prepared by:}\\[0.4cm]
+
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{No.} & \textbf{Name} & \textbf{Student ID} \\
+        \midrule
+        1 & Mahros AL-Qabasy & 223106831 \\
+        2 & Abdalgfar Mohammed aboamer & 223107084 \\
+
+        \bottomrule
+    \end{tabular}
+
+
+
+    
+
+\end{titlepage}
+
+% -------------------------------------------------
+% Table of Contents
+% -------------------------------------------------
+\pagenumbering{roman}
+\setcounter{page}{1}
+\tableofcontents
+\clearpage
+
+% -------------------------------------------------
+% Abstract
+% -------------------------------------------------
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+This report presents a statistical analysis of student performance across three academic subjects: mathematics, reading, and writing. The analysis focuses on comparing male and female students using descriptive statistics, including mean, standard deviation, sample size, minimum, quartiles, median, and maximum values. A box-and-whisker plot was also used to visually compare the distribution of scores across gender and subject.
+
+The results indicate that performance differences are subject-specific. Male students show higher central performance in mathematics, while female students outperform male students in reading and writing. The differences are visible in both the average scores and median values. The spread of scores is broadly similar between genders, meaning that the main difference lies in the center of the distributions rather than in extreme variability. These findings suggest that targeted academic support should be subject-specific rather than based on a general gender-wide conclusion.
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% -------------------------------------------------
+% 1. Introduction
+% -------------------------------------------------
+\section{Introduction}
+
+Educational performance data can provide valuable insight into learning patterns, subject strengths, and areas where additional support may be required. In this report, student scores are analyzed across mathematics, reading, and writing. The primary objective is to determine whether there are meaningful differences in performance between male and female students.
+
+The analysis uses descriptive statistics and box-and-whisker plots. Descriptive statistics summarize the general performance level and variability of each group, while boxplots provide a visual representation of score distributions, including medians, quartiles, spread, and possible extreme values.
+
+The purpose of this report is not only to describe the data, but also to provide practical conclusions that can support academic decision-making and presentation.
+
+% -------------------------------------------------
+% 2. Dataset Description
+% -------------------------------------------------
+\section{Dataset Description}
+
+The dataset consists of student performance records categorized by gender and academic subject. The relevant variables used in this analysis are:
+
+\begin{itemize}
+    \item Gender
+    \item Mathematics score
+    \item Reading score
+    \item Writing score
+\end{itemize}
+
+The dataset includes a total of 1,000 students. Among them, 518 students are female and 482 students are male. Each student has scores recorded for mathematics, reading, and writing.
+
+The analysis compares the performance of male and female students separately for each subject.
+
+% -------------------------------------------------
+% 3. Methodology
+% -------------------------------------------------
+\section{Methodology}
+
+The analysis was conducted using two main statistical approaches:
+
+\subsection{Descriptive Statistics}
+
+For each gender and subject combination, the following descriptive statistics were calculated:
+
+\begin{itemize}
+    \item Mean score
+    \item Standard deviation
+    \item Sample size
+    \item Minimum score
+    \item First quartile (Q1)
+    \item Median
+    \item Third quartile (Q3)
+    \item Maximum score
+\end{itemize}
+
+The mean provides the average performance level, while the median represents the central score of the distribution. The standard deviation and quartile range help describe the spread and consistency of student performance.
+
+\subsection{Box-and-Whisker Plot}
+
+A box-and-whisker plot was created to compare the score distributions visually. The boxplot is useful because it shows:
+
+\begin{itemize}
+    \item The median score
+    \item The middle 50\% of scores, represented by Q1 and Q3
+    \item The overall range of scores
+    \item Differences in spread between groups
+\end{itemize}
+
+This makes the boxplot an effective tool for comparing male and female performance across mathematics, reading, and writing.
+
+% -------------------------------------------------
+% 4. Descriptive Statistics
+% -------------------------------------------------
+\section{Descriptive Statistics}
+
+\subsection{Mean, Standard Deviation, and Sample Size}
+
+Table \ref{tab:mean_stats} summarizes the mean, standard deviation, and sample size for each gender and subject.
+
+\begin{table}[H]
+\centering
+\caption{Mean, Standard Deviation, and Sample Size by Gender and Subject}
+\label{tab:mean_stats}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Gender} & \textbf{Subject} & \textbf{Mean} & \textbf{Standard Deviation} & \textbf{Sample Size} \\
+\midrule
+Female & Mathematics & 63.63 & 15.49 & 518 \\
+Male   & Mathematics & 68.73 & 14.36 & 482 \\
+Female & Reading     & 72.61 & 14.38 & 518 \\
+Male   & Reading     & 65.47 & 13.93 & 482 \\
+Female & Writing     & 72.47 & 14.84 & 518 \\
+Male   & Writing     & 63.31 & 14.11 & 482 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mean scores show a clear subject-specific pattern. Male students have a higher average mathematics score than female students. However, female students have higher average scores in both reading and writing.
+
+% -------------------------------------------------
+% 5. Boxplot Summary Statistics
+% -------------------------------------------------
+\section{Boxplot Summary Statistics}
+
+Table \ref{tab:box_stats} summarizes the boxplot statistics for each gender and subject. These statistics provide a deeper view of the distribution of scores.
+
+\begin{table}[H]
+\centering
+\caption{Boxplot Statistics by Gender and Subject}
+\label{tab:box_stats}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Metric} & \textbf{Female Math} & \textbf{Male Math} & \textbf{Female Reading} & \textbf{Male Reading} & \textbf{Female Writing} & \textbf{Male Writing} \\
+\midrule
+Count  & 518 & 482 & 518 & 482 & 518 & 482 \\
+Minimum & 0 & 27 & 17 & 23 & 10 & 15 \\
+Q1      & 54.0 & 59.0 & 63.3 & 56.0 & 64.0 & 53.0 \\
+Median  & 65.0 & 69.0 & 73.0 & 66.0 & 74.0 & 64.0 \\
+Q3      & 74.0 & 79.0 & 83.0 & 75.0 & 82.0 & 73.8 \\
+Maximum & 100 & 100 & 100 & 100 & 100 & 100 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+The median values confirm the same pattern observed in the mean scores. Male students have a higher median mathematics score, while female students have higher median reading and writing scores.
+
+% -------------------------------------------------
+% 6. Results and Interpretation
+% -------------------------------------------------
+\section{Results and Interpretation}
+
+\subsection{Mathematics Performance}
+
+Male students performed better in mathematics compared with female students. The average mathematics score for male students is 68.73, while the average score for female students is 63.63. This represents a difference of approximately 5.10 points in favor of male students.
+
+The median also supports this conclusion. Male students have a median mathematics score of 69, compared with 65 for female students. The first and third quartiles are also higher for male students, with Q1 equal to 59 and Q3 equal to 79, compared with Q1 equal to 54 and Q3 equal to 74 for female students.
+
+This indicates that the male mathematics distribution is generally shifted higher than the female mathematics distribution.
+
+\subsection{Reading Performance}
+
+Female students performed better in reading compared with male students. The average reading score for female students is 72.61, while the average score for male students is 65.47. This represents a difference of approximately 7.14 points in favor of female students.
+
+The median reading score for female students is 73, compared with 66 for male students. The quartile values also show a clear advantage for female students. Female students have a Q1 of 63.25 and Q3 of 83, while male students have a Q1 of 56 and Q3 of 75.
+
+This means that the middle 50\% of female reading scores is generally higher than the middle 50\% of male reading scores.
+
+\subsection{Writing Performance}
+
+The largest gender difference appears in writing. Female students have an average writing score of 72.47, while male students have an average writing score of 63.31. This is a difference of approximately 9.16 points in favor of female students.
+
+The median writing score for female students is 74, compared with 64 for male students. This 10-point median difference is substantial and shows that the typical female student performed better in writing than the typical male student.
+
+The quartile comparison also supports this result. Female students have a Q1 of 64 and Q3 of 82, while male students have a Q1 of 53 and Q3 of 73. This indicates that female students are consistently higher across the central portion of the writing score distribution.
+
+% -------------------------------------------------
+% 7. Boxplot Discussion
+% -------------------------------------------------
+\section{Boxplot Discussion}
+
+The box-and-whisker plot provides a visual confirmation of the numerical findings. The main insight from the boxplot is that the performance difference between genders depends strongly on the subject.
+
+In mathematics, the male boxplot is positioned higher than the female boxplot. This indicates stronger male performance in mathematics, especially around the median and interquartile range.
+
+In reading and writing, the female boxplots are positioned higher than the male boxplots. This indicates stronger female performance in language-related subjects. The difference is especially clear in writing, where the female median is 10 points higher than the male median.
+
+The spread of scores is broadly similar between genders. Therefore, the conclusion is not mainly caused by one group being much more inconsistent than the other. Instead, the key difference is the central tendency of each distribution.
+
+% -------------------------------------------------
+% 8. Key Findings
+% -------------------------------------------------
+\section{Key Findings}
+
+The main findings from the analysis are as follows:
+
+\begin{enumerate}
+    \item Male students perform better in mathematics.
+    \item Female students perform better in reading.
+    \item Female students perform better in writing, with the largest observed performance gap.
+    \item The performance differences are subject-specific.
+    \item The spread of scores is relatively similar between genders, so the main difference is in the center of the distributions.
+    \item The strongest opportunity for improvement is not a general gender-based intervention, but targeted support by subject area.
+\end{enumerate}
+
+% -------------------------------------------------
+% 9. Practical Implications
+% -------------------------------------------------
+\section{Practical Implications}
+
+The results suggest that academic support should be targeted by subject rather than applied generally across all students.
+
+For mathematics, female students may benefit from additional support, practice opportunities, or confidence-building interventions. This does not mean that all female students are weak in mathematics, but the overall distribution suggests that the group average and median are lower than those of male students.
+
+For reading and writing, male students may benefit from targeted language-skills support. The writing gap is particularly important because it is the largest observed difference in the analysis.
+
+The lower quartile should receive special attention. Students below Q1 in each subject represent the lower-performing group and may benefit most from early intervention, tutoring, additional assignments, or personalized learning plans.
+
+% -------------------------------------------------
+% 10. Limitations
+% -------------------------------------------------
+\section{Limitations}
+
+Although the analysis provides useful insights, several limitations should be considered.
+
+First, the statistics describe patterns in the dataset, but they do not prove causation. The results do not explain why the differences exist. Other factors, such as study habits, parental education, lunch type, test preparation, and classroom environment, may influence student performance.
+
+Second, the analysis focuses only on gender and subject scores. A more complete analysis would include additional variables, such as test preparation course completion, parental education level, and socioeconomic indicators.
+
+Third, the presence of very low minimum scores suggests that some students may be extreme low performers or outliers. These values should be reviewed carefully before making strong policy decisions.
+
+% -------------------------------------------------
+% 11. Recommendations
+% -------------------------------------------------
+\section{Recommendations}
+
+Based on the results, the following recommendations are proposed:
+
+\begin{enumerate}
+    \item Provide targeted mathematics support for female students, especially those below the first quartile.
+    \item Provide targeted reading and writing support for male students, especially those below the first quartile.
+    \item Investigate additional factors, such as test preparation and parental education, to understand possible causes of the performance differences.
+    \item Use the boxplot and descriptive statistics together in presentations, because the table provides exact values while the boxplot provides a clear visual comparison.
+    \item Avoid presenting the conclusion as one gender being better overall. The correct conclusion is that performance differences are subject-specific.
+\end{enumerate}
+
+% -------------------------------------------------
+% 12. Conclusion
+% -------------------------------------------------
+\section{Conclusion}
+
+The analysis shows that gender-based performance differences vary by subject. Male students perform better in mathematics, while female students perform better in reading and writing. The writing subject shows the largest performance gap, with female students outperforming male students by approximately 9.16 points on average and 10 points at the median.
+
+The boxplot confirms that these differences are not only present in the averages but also in the central distribution of scores. The spread of scores is generally similar, meaning that the main issue is not one group being much more variable, but rather that the typical score differs by gender and subject.
+
+The most important conclusion is that the dataset does not support a single broad statement that one gender performs better overall. Instead, the evidence supports a subject-specific conclusion. Therefore, the most useful response is targeted academic intervention: mathematics support for female students and reading/writing support for male students, especially for students in the lower quartile.
+
+% -------------------------------------------------
+% End
+% -------------------------------------------------
+\end{document}
